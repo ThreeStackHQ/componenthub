@@ -1,0 +1,22 @@
+{
+  "name": "componenthub",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "db:generate": "turbo run db:generate --filter=@componenthub/db",
+    "db:migrate": "turbo run db:migrate --filter=@componenthub/db",
+    "db:seed": "turbo run db:seed --filter=@componenthub/db"
+  },
+  "devDependencies": {
+    "turbo": "^1.13.4",
+    "typescript": "^5.4.5"
+  },
+  "packageManager": "pnpm@9.0.0",
+  "engines": {
+    "node": ">=18"
+  }
+}
