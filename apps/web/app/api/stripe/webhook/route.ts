@@ -3,12 +3,6 @@ import Stripe from "stripe";
 import { db, purchases, subscriptions, components, eq, and, sql } from "@componenthub/db";
 import { getStripe } from "@/lib/stripe";
 
-export const config = {
-  api: {
-    bodyParser: false,
-  },
-};
-
 // POST /api/stripe/webhook — handle Stripe events
 export async function POST(request: NextRequest): Promise<NextResponse> {
   const body = await request.text();
