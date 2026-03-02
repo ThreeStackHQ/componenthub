@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import bcryptjs from "bcryptjs";
 import { z } from "zod";
 import { db, users, eq } from "@componenthub/db";
+import { rateLimit } from "@/lib/rate-limit";
 
 const SignupSchema = z.object({
   name: z.string().max(100).optional(),
@@ -11,6 +12,24 @@ const SignupSchema = z.object({
 
 export async function POST(request: NextRequest): Promise<NextResponse> {
   try {
+    // Rate limit: 10 signup attempts per IP per 15 minutes
+    const ip =
+      request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
+      request.headers.get("x-real-ip") ??
+      "unknown";
+    const rl = rateLimit(`signup:${ip}`, 10, 15 * 60 * 1000);
+    if (!rl.success) {
+      return NextResponse.json(
+        { error: "Too many requests. Please try again later." },
+        {
+          status: 429,
+          headers: {
+            "Retry-After": String(Math.ceil((rl.resetAt - Date.now()) / 1000)),
+          },
+        }
+      );
+    }
+
     const body: unknown = await request.json();
     const parsed = SignupSchema.safeParse(body);
 

@@ -61,7 +61,6 @@ export async function GET(
         updatedAt: components.updatedAt,
         sellerId: components.sellerId,
         sellerName: users.name,
-        sellerEmail: users.email,
         categoryName: categories.name,
         categorySlug: categories.slug,
         isFreeComp: components.isFree,

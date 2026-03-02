@@ -4,6 +4,7 @@ import GitHub from "next-auth/providers/github";
 import bcryptjs from "bcryptjs";
 import { db, users, eq } from "@componenthub/db";
 import { z } from "zod";
+import { rateLimit } from "@/lib/rate-limit";
 
 const LoginSchema = z.object({
   email: z.string().email(),
@@ -27,6 +28,12 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         if (!parsed.success) return null;
 
         const { email, password } = parsed.data;
+
+        // Rate limit: 10 login attempts per email per 15 minutes
+        const rl = rateLimit(`login:${email.toLowerCase()}`, 10, 15 * 60 * 1000);
+        if (!rl.success) {
+          throw new Error("TooManyRequests");
+        }
 
         const [user] = await db
           .select()

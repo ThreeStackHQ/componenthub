@@ -75,7 +75,6 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
         purchasesCount: components.purchasesCount,
         createdAt: components.createdAt,
         sellerName: users.name,
-        sellerEmail: users.email,
         categoryName: categories.name,
         categorySlug: categories.slug,
       })
